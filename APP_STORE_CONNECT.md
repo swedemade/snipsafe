@@ -85,10 +85,8 @@ SnipSafe (Swedish: Skärmklipp) is a macOS menu bar utility (viewfinder icon in 
 
 ---
 
-## Hosting the Support & Privacy Pages (Free in 2 minutes)
-The `docs/` folder contains ready-to-deploy static pages:
-- `docs/index.html` → `https://snipsafe.app/`
-- `docs/support/index.html` → `https://snipsafe.app/support`
-- `docs/privacy/index.html` → `https://snipsafe.app/privacy`
-
-You can host `docs/` for free on **Cloudflare Pages** or **GitHub Pages**. If you use a different domain (e.g., `https://snipsafe.pages.dev`), just update the 3 URLs in `Skarmklipp/App/Localization.swift` and the contact email in `docs/support/index.html` & `docs/privacy/index.html`.
+## Live Support & Privacy URLs (GitHub Pages)
+- **Marketing / Website URL:** `https://swedemade.github.io/snipsafe/`
+- **Support URL:** `https://swedemade.github.io/snipsafe/support/`
+- **Privacy Policy URL:** `https://swedemade.github.io/snipsafe/privacy/`
+- **Support Email:** `supportswedemade@gmail.com`

@@ -143,9 +143,6 @@
   </div>
   <script>
     const btn = document.getElementById('langToggle');
-    if (navigator.language && navigator.language.toLowerCase().startsWith('sv')) {
-      document.body.classList.add('sv');
-    }
     btn.addEventListener('click', () => document.body.classList.toggle('sv'));
   </script>
 </body>
