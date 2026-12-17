@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SnipSafe / Skärmklipp</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --card: #151923;
+      --border: rgba(255,255,255,0.10);
+      --text: #f3f5f9;
+      --muted: #9aa4b5;
+      --accent: #4d94ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .brand { font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .updated { color: var(--muted); font-size: 13px; margin: 0 0 28px; }
+    .summary {
+      background: rgba(0,102,255,0.12); border: 1px solid rgba(0,102,255,0.32);
+      border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; font-size: 15px;
+    }
+    h2 { font-size: 18px; margin: 28px 0 8px; }
+    p, li { color: var(--muted); font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+    [data-lang="sv"] { display: none; }
+    body.sv [data-lang="en"] { display: none; }
+    body.sv [data-lang="sv"] { display: block; }
+    span[data-lang="sv"] { display: none; }
+    body.sv span[data-lang="en"] { display: none; }
+    body.sv span[data-lang="sv"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../"><span data-lang="en">SnipSafe</span><span data-lang="sv">Skärmklipp</span></a>
+      <div class="nav-links">
+        <a href="../"><span data-lang="en">Home</span><span data-lang="sv">Hem</span></a>
+        <a href="../support/"><span data-lang="en">Support</span><span data-lang="sv">Support</span></a>
+        <button class="lang-btn" id="langToggle" type="button">SV / EN</button>
+      </div>
+    </nav>
+
+    <h1><span data-lang="en">Privacy Policy</span><span data-lang="sv">Integritetspolicy</span></h1>
+    <p class="updated"><span data-lang="en">Last updated: December 2026</span><span data-lang="sv">Senast uppdaterad: december 2026</span></p>
+
+    <div data-lang="en">
+      <div class="summary">
+        <strong>Short version:</strong> SnipSafe does not collect, transmit, store on external servers, or sell any personal data. Every screenshot, annotation, OCR scan, and auto-redaction runs 100% locally on your Mac.
+      </div>
+
+      <h2>1. Data Collection</h2>
+      <p>SnipSafe collects <strong>zero</strong> personal data, usage analytics, crash telemetry, or tracking identifiers. The app requires no account and includes no third-party analytics or advertising SDKs.</p>
+
+      <h2>2. Screen Captures, OCR &amp; Auto-Redaction</h2>
+      <p>All screen captures (via Apple ScreenCaptureKit), text and QR recognition (via Apple Vision), and sensitive-data detection happen strictly on-device. Captures remain in memory or are saved only to locations you explicitly choose (such as your clipboard, a folder you select via macOS file permissions, or the optional local clip history).</p>
+
+      <h2>3. Local Storage &amp; App Sandbox</h2>
+      <p>SnipSafe runs inside the macOS App Sandbox. App preferences are stored locally via <code>UserDefaults</code>. If you enable persistent clip history (Pro), recent clips are stored solely inside the app's local sandbox container on your Mac and can be cleared at any time from the menu bar or Settings.</p>
+
+      <h2>4. In-App Purchases</h2>
+      <p>Optional one-time Pro purchases are processed directly by Apple through StoreKit on the Mac App Store. We never receive or have access to your payment details or Apple Account credentials.</p>
+
+      <h2>5. Contact</h2>
+      <p>If you have any questions about this privacy policy, please email <a href="mailto:support@snipsafe.app">support@snipsafe.app</a>.</p>
+    </div>
+
+    <div data-lang="sv">
+      <div class="summary">
+        <strong>Kort version:</strong> Skärmklipp (SnipSafe) samlar inte in, skickar vidare, lagrar på externa servrar eller säljer någon personlig data. Varje skärmklipp, ritning, OCR-skanning och auto-suddning sker 100 % lokalt på din Mac.
+      </div>
+
+      <h2>1. Datainsamling</h2>
+      <p>Skärmklipp samlar in <strong>noll</strong> personuppgifter, användningsstatistik, kraschtelemetri eller spårnings-ID:n. Appen kräver inget konto och innehåller inga tredjeparts-SDK:er för analys eller reklam.</p>
+
+      <h2>2. Skärmklipp, OCR &amp; Auto-sudda</h2>
+      <p>Alla skärmklipp (via Apples ScreenCaptureKit), text- och QR-igenkänning (via Apple Vision) samt identifiering av känslig information sker uteslutande lokalt på din enhet. Bilder stannar i arbetsminnet eller sparas endast på platser som du själv väljer (urklipp, vald mapp via macOS filbehörighet eller den frivilliga lokala klipphistoriken).</p>
+
+      <h2>3. Lokal lagring &amp; App Sandbox</h2>
+      <p>Skärmklipp körs i macOS App Sandbox. Inställningar sparas lokalt via <code>UserDefaults</code>. Om du aktiverar sparad klipphistorik (Pro) lagras de senaste klippen enbart lokalt i appens sandbox-mapp på din Mac och kan rensas när som helst från menyraden eller Inställningar.</p>
+
+      <h2>4. Köp i appen</h2>
+      <p>Det frivilliga engångsköpet för Pro hanteras direkt av Apple via StoreKit på Mac App Store. Vi får aldrig tillgång till dina betalningsuppgifter eller ditt Apple-konto.</p>
+
+      <h2>5. Kontakt</h2>
+      <p>Har du frågor om denna integritetspolicy är du välkommen att mejla <a href="mailto:support@snipsafe.app">support@snipsafe.app</a>.</p>
+    </div>
+  </div>
+  <script>
+    const btn = document.getElementById('langToggle');
+    if (navigator.language && navigator.language.toLowerCase().startsWith('sv')) {
+      document.body.classList.add('sv');
+    }
+    btn.addEventListener('click', () => document.body.classList.toggle('sv'));
+  </script>
+</body>
+</html>

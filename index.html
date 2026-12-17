@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnipSafe / Skärmklipp — 100% Local Screenshot, Auto-Redact &amp; OCR for Mac</title>
+  <meta name="description" content="Fast, 100% local macOS screenshot tool with smart auto-redaction, on-device OCR/QR, studio frames, and pinned clips. Zero cloud uploads.">
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --card: #151923;
+      --border: rgba(255,255,255,0.10);
+      --text: #f3f5f9;
+      --muted: #9aa4b5;
+      --accent: #0066ff;
+      --accent-hover: #0055d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      background: radial-gradient(900px 500px at 50% -10%, rgba(0,102,255,0.18), transparent), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 32px 24px 72px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 56px; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .hero { text-align: center; padding: 24px 0 48px; }
+    .pill {
+      display: inline-block; font-size: 12px; font-weight: 600; color: #7db4ff;
+      background: rgba(0,102,255,0.14); border: 1px solid rgba(0,102,255,0.35);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 18px; }
+    .sub { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto 30px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+      font-size: 15px; text-decoration: none; transition: background .15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.25); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    [data-lang="sv"] { display: none; }
+    body.sv [data-lang="en"] { display: none; }
+    body.sv [data-lang="sv"] { display: block; }
+    span[data-lang="sv"], a[data-lang="sv"] { display: none; }
+    body.sv span[data-lang="en"], body.sv a[data-lang="en"] { display: none; }
+    body.sv span[data-lang="sv"], body.sv a[data-lang="sv"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="./">
+        <span data-lang="en">SnipSafe</span>
+        <span data-lang="sv">Skärmklipp</span>
+      </a>
+      <div class="nav-links">
+        <a href="./support/"><span data-lang="en">Support</span><span data-lang="sv">Support</span></a>
+        <a href="./privacy/"><span data-lang="en">Privacy</span><span data-lang="sv">Integritet</span></a>
+        <button class="lang-btn" id="langToggle" type="button">SV / EN</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">
+        <span data-lang="en">macOS 14+ · Apple Silicon &amp; Intel · 100% Local</span>
+        <span data-lang="sv">macOS 14+ · Apple Silicon &amp; Intel · 100 % lokalt</span>
+      </div>
+      <h1>
+        <span data-lang="en">Screenshots that never leave your Mac.</span>
+        <span data-lang="sv">Skärmklipp som aldrig lämnar din Mac.</span>
+      </h1>
+      <p class="sub">
+        <span data-lang="en">Capture, annotate, auto-redact sensitive data, extract text &amp; QR codes, wrap in Studio frames, and pin clips on screen — all 100% locally with zero cloud uploads and no subscriptions.</span>
+        <span data-lang="sv">Fånga, rita, auto-sudda känslig info, kopiera text &amp; QR-koder, rama in med Studioramar och fäst klipp på skärmen — helt lokalt utan molnuppladdning eller prenumeration.</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./support/">
+          <span data-lang="en">Download on the Mac App Store</span>
+          <span data-lang="sv">Hämta i Mac App Store</span>
+        </a>
+        <a class="btn btn-ghost" href="./privacy/">
+          <span data-lang="en">Privacy Promise</span>
+          <span data-lang="sv">Integritetslöfte</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3><span data-lang="en">Smart Auto-Redaction</span><span data-lang="sv">Smart Auto-sudda</span></h3>
+        <p><span data-lang="en">Automatically detects and blurs emails, phone numbers, credit cards, personal IDs, and API keys on-device using Apple Vision.</span><span data-lang="sv">Hittar och suddar automatiskt e-post, telefonnummer, kortnummer, personnummer och API-nycklar lokalt med Apple Vision.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-lang="en">On-Device OCR &amp; QR</span><span data-lang="sv">Lokal OCR &amp; QR</span></h3>
+        <p><span data-lang="en">Copy text and decode QR codes from anywhere on screen in a single shortcut — works offline in any language.</span><span data-lang="sv">Kopiera text och skanna QR-koder direkt från skärmen med ett kortkommando — fungerar helt offline på alla språk.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-lang="en">Studio Frames &amp; Pinning</span><span data-lang="sv">Studioramar &amp; Fäst</span></h3>
+        <p><span data-lang="en">Add Nordic gradient backdrops with rounded corners for docs &amp; social posts, or pin floating reference clips above all windows.</span><span data-lang="sv">Lägg på stilrena gradientbakgrunder med rundade hörn för presentationer och inlägg, eller fäst svävande klipp ovanpå andra fönster.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-lang="en">Zero Telemetry. No Subscription.</span><span data-lang="sv">Noll spårning. Ingen prenumeration.</span></h3>
+        <p><span data-lang="en">App Sandboxed, zero analytics, zero accounts. Free to try with an optional one-time Pro unlock.</span><span data-lang="sv">Körs i macOS App Sandbox utan konton eller spårning. Gratis att prova med ett frivilligt engångsköp för Pro.</span></p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 <span data-lang="en">SnipSafe</span><span data-lang="sv">Skärmklipp</span></div>
+      <div style="display:flex;gap:18px;">
+        <a href="./support/"><span data-lang="en">Support</span><span data-lang="sv">Support</span></a>
+        <a href="./privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="sv">Integritetspolicy</span></a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const btn = document.getElementById('langToggle');
+    if (navigator.language && navigator.language.toLowerCase().startsWith('sv')) {
+      document.body.classList.add('sv');
+    }
+    btn.addEventListener('click', () => document.body.classList.toggle('sv'));
+  </script>
+</body>
+</html>

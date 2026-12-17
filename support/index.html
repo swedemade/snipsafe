@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — SnipSafe / Skärmklipp</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --card: #151923;
+      --border: rgba(255,255,255,0.10);
+      --text: #f3f5f9;
+      --muted: #9aa4b5;
+      --accent: #4d94ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    .brand { font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    h1 { font-size: 32px; letter-spacing: -0.02em; margin: 0 0 10px; }
+    .lead { color: var(--muted); margin: 0 0 32px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    a { color: var(--accent); }
+    code {
+      background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--text);
+    }
+    [data-lang="sv"] { display: none; }
+    body.sv [data-lang="en"] { display: none; }
+    body.sv [data-lang="sv"] { display: block; }
+    span[data-lang="sv"] { display: none; }
+    body.sv span[data-lang="en"] { display: none; }
+    body.sv span[data-lang="sv"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../"><span data-lang="en">SnipSafe</span><span data-lang="sv">Skärmklipp</span></a>
+      <div class="nav-links">
+        <a href="../"><span data-lang="en">Home</span><span data-lang="sv">Hem</span></a>
+        <a href="../privacy/"><span data-lang="en">Privacy</span><span data-lang="sv">Integritet</span></a>
+        <button class="lang-btn" id="langToggle" type="button">SV / EN</button>
+      </div>
+    </nav>
+
+    <h1><span data-lang="en">Support &amp; FAQ</span><span data-lang="sv">Support &amp; Vanliga frågor</span></h1>
+    <p class="lead">
+      <span data-lang="en">Need help with SnipSafe for macOS? Check the quick answers below or reach out anytime.</span>
+      <span data-lang="sv">Behöver du hjälp med Skärmklipp för macOS? Se vanliga frågor nedan eller hör av dig när som helst.</span>
+    </p>
+
+    <div class="card">
+      <h2><span data-lang="en">Contact</span><span data-lang="sv">Kontakt</span></h2>
+      <p>
+        <span data-lang="en">Email us at <a href="mailto:support@snipsafe.app">support@snipsafe.app</a> and include your macOS version and app version (shown in <em>About SnipSafe</em>). We typically respond within 1–2 business days.</span>
+        <span data-lang="sv">Mejla oss på <a href="mailto:support@snipsafe.app">support@snipsafe.app</a> och ange gärna din macOS-version och appversion (visas under <em>Om Skärmklipp</em>). Vi svarar vanligtvis inom 1–2 arbetsdagar.</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span data-lang="en">Why does the app ask for Screen Recording permission?</span><span data-lang="sv">Varför ber appen om behörighet för Skärminspelning?</span></h2>
+      <p>
+        <span data-lang="en">macOS requires Screen Recording permission for any app that captures screenshots via Apple's ScreenCaptureKit. Everything is processed 100% locally in memory on your Mac and never uploaded. To enable it, open <strong>System Settings → Privacy &amp; Security → Screen &amp; System Audio Recording</strong> and toggle SnipSafe on.</span>
+        <span data-lang="sv">macOS kräver behörighet för Skärminspelning för alla appar som tar skärmklipp via Apples ScreenCaptureKit. Allt sker 100 % lokalt i minnet på din Mac och laddas aldrig upp. Öppna <strong>Systeminställningar → Integritet och säkerhet → Skärm- och systemljudinspelning</strong> och slå på Skärmklipp.</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span data-lang="en">Keyboard shortcuts</span><span data-lang="sv">Kortkommandon</span></h2>
+      <p>
+        <span data-lang="en">Default capture: <code>⇧ ⌘ 2</code> · Direct OCR / QR: <code>⌥ ⇧ O</code> · Inside capture overlay: <code>Space</code> toggles Window Snap, <code>1–0 / E / L / M</code> select tools, <code>C</code> Color Picker, <code>⌘R</code> Auto-Redact, <code>⌘B</code> Studio Frame, <code>⌘O</code> OCR, <code>⌘P</code> Pin, <code>⌘C</code> Copy, <code>⌘S</code> Save, <code>⌘Z</code> Undo. You can customize global shortcuts in Settings.</span>
+        <span data-lang="sv">Skärmklipp: <code>⇧ ⌘ 2</code> · Direkt-OCR / QR: <code>⌥ ⇧ O</code> · I klippvyn: <code>Mellanslag</code> växlar fönsterklipp, <code>1–0 / E / L / M</code> väljer verktyg, <code>C</code> Pipett, <code>⌘R</code> Auto-sudda, <code>⌘B</code> Studioram, <code>⌘O</code> OCR, <code>⌘P</code> Fäst, <code>⌘C</code> Kopiera, <code>⌘S</code> Spara, <code>⌘Z</code> Ångra. Du kan ändra globala kortkommandon under Inställningar.</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2><span data-lang="en">How do I restore my Pro purchase on another Mac?</span><span data-lang="sv">Hur återställer jag mitt Pro-köp på en annan Mac?</span></h2>
+      <p>
+        <span data-lang="en">Click the menu bar icon → <strong>Unlock SnipSafe Pro…</strong> (or <strong>Settings → License</strong>) and click <strong>Restore Purchase</strong> while signed in with the same Apple Account.</span>
+        <span data-lang="sv">Klicka på ikonen i menyraden → <strong>Lås upp Skärmklipp Pro…</strong> (eller <strong>Inställningar → Licens</strong>) och klicka på <strong>Återställ köp</strong> medan du är inloggad med samma Apple-konto.</span>
+      </p>
+    </div>
+  </div>
+  <script>
+    const btn = document.getElementById('langToggle');
+    if (navigator.language && navigator.language.toLowerCase().startsWith('sv')) {
+      document.body.classList.add('sv');
+    }
+    btn.addEventListener('click', () => document.body.classList.toggle('sv'));
+  </script>
+</body>
+</html>
