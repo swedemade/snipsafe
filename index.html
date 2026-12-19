@@ -3,147 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SnipSafe / Skärmklipp — 100% Local Screenshot, Auto-Redact &amp; OCR for Mac</title>
-  <meta name="description" content="Fast, 100% local macOS screenshot tool with smart auto-redaction, on-device OCR/QR, studio frames, and pinned clips. Zero cloud uploads.">
-  <style>
-    :root {
-      --bg: #0c0e14;
-      --card: #151923;
-      --border: rgba(255,255,255,0.10);
-      --text: #f3f5f9;
-      --muted: #9aa4b5;
-      --accent: #0066ff;
-      --accent-hover: #0055d4;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
-      background: radial-gradient(900px 500px at 50% -10%, rgba(0,102,255,0.18), transparent), var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 32px 24px 72px; }
-    nav {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 56px; gap: 16px; flex-wrap: wrap;
-    }
-    .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
-    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--text); }
-    .lang-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .hero { text-align: center; padding: 24px 0 48px; }
-    .pill {
-      display: inline-block; font-size: 12px; font-weight: 600; color: #7db4ff;
-      background: rgba(0,102,255,0.14); border: 1px solid rgba(0,102,255,0.35);
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 18px; }
-    .sub { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto 30px; }
-    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600;
-      font-size: 15px; text-decoration: none; transition: background .15s;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: rgba(255,255,255,0.25); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
-    }
-    .card h3 { margin: 0 0 8px; font-size: 16px; }
-    .card p { margin: 0; font-size: 14px; color: var(--muted); }
-    footer {
-      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 13px; color: var(--muted);
-    }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--text); }
-    [data-lang="sv"] { display: none; }
-    body.sv [data-lang="en"] { display: none; }
-    body.sv [data-lang="sv"] { display: block; }
-    span[data-lang="sv"], a[data-lang="sv"] { display: none; }
-    body.sv span[data-lang="en"], body.sv a[data-lang="en"] { display: none; }
-    body.sv span[data-lang="sv"], body.sv a[data-lang="sv"] { display: inline; }
-  </style>
+  <meta name="color-scheme" content="light dark">
+  <title>SnipSafe — Local Screenshot &amp; OCR Tool for Mac</title>
+  <meta name="description" content="A fast, native macOS menu bar app for screenshots, annotations, scrolling capture, local auto-redaction, offline OCR, and Studio frames. No accounts or subscriptions.">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <div class="wrap">
-    <nav>
+    <header class="topbar">
       <a class="brand" href="./">
+        <img src="./icon.png" alt="" width="28" height="28">
         <span data-lang="en">SnipSafe</span>
         <span data-lang="sv">Skärmklipp</span>
       </a>
-      <div class="nav-links">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="./support/"><span data-lang="en">Support</span><span data-lang="sv">Support</span></a>
         <a href="./privacy/"><span data-lang="en">Privacy</span><span data-lang="sv">Integritet</span></a>
-        <button class="lang-btn" id="langToggle" type="button">SV / EN</button>
-      </div>
-    </nav>
+        <button class="lang-btn" id="langToggle" type="button">Svenska</button>
+      </nav>
+    </header>
 
-    <section class="hero">
-      <div class="pill">
-        <span data-lang="en">macOS 14+ · Apple Silicon &amp; Intel · 100% Local</span>
-        <span data-lang="sv">macOS 14+ · Apple Silicon &amp; Intel · 100 % lokalt</span>
-      </div>
+    <main>
       <h1>
-        <span data-lang="en">Screenshots that never leave your Mac.</span>
-        <span data-lang="sv">Skärmklipp som aldrig lämnar din Mac.</span>
+        <span data-lang="en">Fast, local screenshots for Mac.</span>
+        <span data-lang="sv">Snabba, lokala skärmklipp för Mac.</span>
       </h1>
-      <p class="sub">
-        <span data-lang="en">Capture, annotate, auto-redact sensitive data, extract text &amp; QR codes, wrap in Studio frames, and pin clips on screen — all 100% locally with zero cloud uploads and no subscriptions.</span>
-        <span data-lang="sv">Fånga, rita, auto-sudda känslig info, kopiera text &amp; QR-koder, rama in med Studioramar och fäst klipp på skärmen — helt lokalt utan molnuppladdning eller prenumeration.</span>
+      <p class="lead">
+        <span data-lang="en">SnipSafe is a lightweight menu bar utility written in native Swift. Capture, annotate, blur sensitive details, copy text, or capture whole web pages without uploading a single pixel to the cloud.</span>
+        <span data-lang="sv">Skärmklipp (SnipSafe) är ett snabbt menyradsverktyg byggt i ren Swift för macOS. Fånga, rita, sudda känslig information, kopiera text och fånga hela webbsidor utan att en enda bild lämnar din Mac.</span>
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="./support/">
-          <span data-lang="en">Download on the Mac App Store</span>
-          <span data-lang="sv">Hämta i Mac App Store</span>
-        </a>
-        <a class="btn btn-ghost" href="./privacy/">
-          <span data-lang="en">Privacy Promise</span>
-          <span data-lang="sv">Integritetslöfte</span>
-        </a>
-      </div>
-    </section>
+      <p class="meta-line">
+        <span data-lang="en">macOS 14+ (Apple Silicon &amp; Intel) · App Sandboxed · Free with optional one-time Pro unlock</span>
+        <span data-lang="sv">macOS 14+ (Apple Silicon &amp; Intel) · App Sandbox · Gratis med frivilligt engångsköp för Pro</span>
+      </p>
 
-    <section class="grid">
-      <div class="card">
-        <h3><span data-lang="en">Smart Auto-Redaction</span><span data-lang="sv">Smart Auto-sudda</span></h3>
-        <p><span data-lang="en">Automatically detects and blurs emails, phone numbers, credit cards, personal IDs, and API keys on-device using Apple Vision.</span><span data-lang="sv">Hittar och suddar automatiskt e-post, telefonnummer, kortnummer, personnummer och API-nycklar lokalt med Apple Vision.</span></p>
+      <div class="feature-columns">
+        <section>
+          <h2><span data-lang="en">Included for free</span><span data-lang="sv">Ingår gratis</span></h2>
+          <ul class="feature-list">
+            <li>
+              <strong><span data-lang="en">Area, Window Snap &amp; 3s delay</span><span data-lang="sv">Område, fönsterklipp &amp; 3s fördröjning</span></strong>
+              <span data-lang="en">Drag to select, press Space to snap any window, or use a 3-second timer for menus.</span>
+              <span data-lang="sv">Dra ut ett område, tryck Mellanslag för att fånga ett helt fönster eller använd 3 sekunders timer för menyer.</span>
+            </li>
+            <li>
+              <strong><span data-lang="en">Clean markup &amp; 4 arrow styles</span><span data-lang="sv">Ritverktyg &amp; 4 pilstilar</span></strong>
+              <span data-lang="en">Classic, tapered, curved (with bend handle), and double arrows, numbered steps, smooth pen, highlighter, text, and pixel blur.</span>
+              <span data-lang="sv">Standard, avsmalnande, böjd pil (med kurvhandtag) och dubbelpil, stegnummer, mjuk penna, markör, text och pixelsudd.</span>
+            </li>
+            <li>
+              <strong><span data-lang="en">Pixel-exact cropping</span><span data-lang="sv">Pixel-exakt beskärning</span></strong>
+              <span data-lang="en">Hold Option for an 8× magnifier loupe and nudge or resize 1 px at a time with arrow keys.</span>
+              <span data-lang="sv">Håll ⌥ för 8× pixellupp och fintrimma markeringen 1 px i taget med piltangenterna.</span>
+            </li>
+            <li>
+              <strong><span data-lang="en">Floating pinned clips</span><span data-lang="sv">Fästa klipp ovanpå fönster</span></strong>
+              <span data-lang="en">Keep a screenshot above other apps, scroll to zoom, or Option+Drag straight into Slack, Mail, or Figma.</span>
+              <span data-lang="sv">Håll referensbilder svävande över andra fönster, skrolla för zoom eller ⌥+Dra rakt in i Slack, Mail eller Figma.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span data-lang="en">Pro (one-time purchase)</span><span data-lang="sv">Pro (engångsköp)</span></h2>
+          <ul class="feature-list">
+            <li>
+              <strong><span data-lang="en">Scrolling Capture</span><span data-lang="sv">Rullande fångst (Scrolling Capture)</span></strong>
+              <span data-lang="en">Capture entire web pages and long documents in real time while sticky headers and sidebars are stripped automatically.</span>
+              <span data-lang="sv">Fånga hela webbsidor och långa dokument i realtid medan fastlåsta toppmenyer och sidospalter hanteras automatiskt.</span>
+            </li>
+            <li>
+              <strong><span data-lang="en">Smart Auto-Redaction</span><span data-lang="sv">Smart Auto-sudda</span></strong>
+              <span data-lang="en">Detect and pixelate faces, emails, phone numbers, cards, and API keys locally with live box-size (−/+) controls.</span>
+              <span data-lang="sv">Hitta och pixla ansikten, e-post, telefonnummer, kortnummer och API-nycklar lokalt med live-justering av storlek (−/+).</span>
+            </li>
+            <li>
+              <strong><span data-lang="en">Live Studio Frames</span><span data-lang="sv">Live Studioramar</span></strong>
+              <span data-lang="en">Wrap captures in clean gradients with an adaptive macOS window bar, or export as a transparent PNG with no backdrop.</span>
+              <span data-lang="sv">Rama in bilder med lugna gradienter och adaptiv macOS-fönsterlist, eller exportera som transparent PNG utan bakgrund.</span>
+            </li>
+            <li>
+              <strong><span data-lang="en">Offline OCR, QR, Ruler &amp; HEX Picker</span><span data-lang="sv">Lokal OCR, QR, Linjal &amp; HEX-pipett</span></strong>
+              <span data-lang="en">Extract text and QR codes offline in any language, measure pixel distances, pick HEX colors, and keep clip history across restarts.</span>
+              <span data-lang="sv">Kopiera text och QR-koder helt offline, mät avstånd i pixlar, plocka HEX-färger och spara klipphistorik mellan omstarter.</span>
+            </li>
+          </ul>
+        </section>
       </div>
-      <div class="card">
-        <h3><span data-lang="en">On-Device OCR &amp; QR</span><span data-lang="sv">Lokal OCR &amp; QR</span></h3>
-        <p><span data-lang="en">Copy text and decode QR codes from anywhere on screen in a single shortcut — works offline in any language.</span><span data-lang="sv">Kopiera text och skanna QR-koder direkt från skärmen med ett kortkommando — fungerar helt offline på alla språk.</span></p>
-      </div>
-      <div class="card">
-        <h3><span data-lang="en">Studio Frames &amp; Pinning</span><span data-lang="sv">Studioramar &amp; Fäst</span></h3>
-        <p><span data-lang="en">Add Nordic gradient backdrops with rounded corners for docs &amp; social posts, or pin floating reference clips above all windows.</span><span data-lang="sv">Lägg på stilrena gradientbakgrunder med rundade hörn för presentationer och inlägg, eller fäst svävande klipp ovanpå andra fönster.</span></p>
-      </div>
-      <div class="card">
-        <h3><span data-lang="en">Zero Telemetry. No Subscription.</span><span data-lang="sv">Noll spårning. Ingen prenumeration.</span></h3>
-        <p><span data-lang="en">App Sandboxed, zero analytics, zero accounts. Free to try with an optional one-time Pro unlock.</span><span data-lang="sv">Körs i macOS App Sandbox utan konton eller spårning. Gratis att prova med ett frivilligt engångsköp för Pro.</span></p>
-      </div>
-    </section>
+    </main>
 
     <footer>
       <div>© 2026 <span data-lang="en">SnipSafe</span><span data-lang="sv">Skärmklipp</span></div>
-      <div style="display:flex;gap:18px;">
-        <a href="./support/"><span data-lang="en">Support</span><span data-lang="sv">Support</span></a>
+      <div class="footer-links">
+        <a href="./support/"><span data-lang="en">Support &amp; Shortcuts</span><span data-lang="sv">Support &amp; Kortkommandon</span></a>
         <a href="./privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="sv">Integritetspolicy</span></a>
+        <a href="mailto:supportswedemade@gmail.com">supportswedemade@gmail.com</a>
       </div>
     </footer>
   </div>
+
   <script>
     const btn = document.getElementById('langToggle');
-    btn.addEventListener('click', () => document.body.classList.toggle('sv'));
+    function applyLang(sv) {
+      document.body.classList.toggle('sv', sv);
+      document.documentElement.lang = sv ? 'sv' : 'en';
+      btn.textContent = sv ? 'English' : 'Svenska';
+    }
+    applyLang(localStorage.getItem('snipsafe_lang') === 'sv');
+    btn.addEventListener('click', () => {
+      const next = !document.body.classList.contains('sv');
+      localStorage.setItem('snipsafe_lang', next ? 'sv' : 'en');
+      applyLang(next);
+    });
   </script>
 </body>
 </html>
